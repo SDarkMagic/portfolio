@@ -1,0 +1,22 @@
+@use "../../pages/page";
+@use '../../variables' as *;
+@use '../../fonts';
+
+.project-page {
+    background-color: page.$background-color;
+    padding: none;
+    padding-top: 3vh;
+    padding-bottom: 6vh;
+    margin: 0;
+    color: rgb(255, 255, 255);
+
+    .header {
+        @include fonts.goldman-bold;
+        margin: 0;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+        font-size: 15vw;
+        margin-bottom: 5vh;
+    }
+}

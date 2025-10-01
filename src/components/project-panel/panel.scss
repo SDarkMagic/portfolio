@@ -1,0 +1,65 @@
+@use '../../variables' as *;
+@use '../../fonts';
+@use 'sass:math';
+
+.project-panel {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 2%;
+    width: 85%;
+    min-height: 40vh;
+    background-color: rgb(40, 44, 51);
+    border-bottom-right-radius: 5vw;
+    border-top-right-radius: 5vw;
+    margin-bottom: 5vh;
+    box-shadow: 0vw 1.25vw 1vw #5C595F;
+    box-sizing: border-box;
+
+    /* Reformat to centered panel when display width drops below 795px */
+    @media screen and (max-width: $responsive-max-width) {
+        border-radius: 5vw;
+        justify-content: center;
+        flex-direction: column;
+        margin-left: auto;
+        margin-right: auto;
+        align-items: center;
+    }
+
+    .text-container {
+        $left-margin: 7.5%;
+        display: flex;
+        flex-direction: column;
+        margin-left: $left-margin;
+        margin-right: 0;
+        width: 50% - $left-margin;
+
+
+        @media screen and (max-width: $responsive-max-width) {
+            margin-left: 0;
+            width: 95%;
+        }
+
+        .project-title {
+            @include fonts.noto-sans-normal;
+            font-size: 5vh;
+            color: #9F89D2;
+            font-weight: 550;
+            text-decoration: none;
+            @media screen and (max-width: $responsive-max-width) {
+                text-align: center;
+            }
+        }
+
+        .separator {
+            margin-top: 0.2rem;
+            border-color: black;
+        }
+
+        .project-description {
+            @include fonts.roboto-normal;
+
+            color: white;
+        }
+    }
+}

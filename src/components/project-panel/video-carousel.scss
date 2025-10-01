@@ -1,0 +1,72 @@
+@use '../../variables' as *;
+
+.video-carousel-container {
+    max-width: 50%;
+    width: 50%;
+    height: auto;
+
+    @media screen and (max-width: $responsive-max-width) {
+        max-width: 90%;
+        width: 75%;
+    }
+
+    .video-caption {
+        bottom: -1.5rem;
+        z-index: 1;
+
+        @media screen and (max-width: $responsive-max-width) {
+            display: none;
+        }
+    }
+
+    .carousel-video {
+        margin-left: auto;
+        margin-right: auto;
+        aspect-ratio: 16 / 9;
+        height: auto !important;
+        width: 100% !important;
+        min-width: 16px;
+        min-height: 9px;
+    }
+
+    .carousel {
+        max-width: 100%;
+        height: 100%;
+        margin-bottom: 5%;
+
+        .carousel-inner {
+            max-height: 80%;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+
+        .carousel-indicators {
+            @media screen and (max-width: $responsive-max-width) {
+                bottom: -2.525rem;
+            }
+        }
+
+        .carousel-control-next, .carousel-control-prev {
+            top: auto;
+            bottom: 5%;
+
+            @media screen and (max-width: $responsive-max-width) {
+                top: 0;
+                bottom: 0;
+            }
+        }
+
+        .carousel-control-prev {
+            @media screen and (max-width: $responsive-max-width) {
+                left: -15%;
+            }
+        }
+
+        .carousel-control-next {
+            @media screen and (max-width: $responsive-max-width) {
+                right: -15%;
+            }
+        }
+    }
+
+}
