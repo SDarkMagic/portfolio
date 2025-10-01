@@ -15,10 +15,11 @@ export interface ProjectPanelProps {
         value: string;
         url: string;
     }
+    onTagSelected: Function;
 }
 
 
-export function ProjectPanel({name, subTitle, url, description, tags, videos}: ProjectPanelProps) {
+export function ProjectPanel({name, subTitle, url, description, tags, videos, onTagSelected}: ProjectPanelProps) {
     return(
         <div className="project-panel">
             <VideoCarousel videos={videos}></VideoCarousel>
@@ -34,7 +35,7 @@ export function ProjectPanel({name, subTitle, url, description, tags, videos}: P
                 <hr className="separator"></hr>
                 {
                     tags.map((tag: string) => {
-                        return(<Tag name={tag} filterTags={() => {}} />)
+                        return(<Tag name={tag} filterTags={onTagSelected} />)
                     })
                 }
             </div>
